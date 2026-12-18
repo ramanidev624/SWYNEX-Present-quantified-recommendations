@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied input,525 rows read; 25 exact duplicates identified; 483 valid rows retained,525 rows read; 25 duplicates; 483 valid rows retained,PASS,Computed from supplied retail-sales-raw.csv.
+T02,Empty input guard,Raise a clear validation error and do not produce KPI totals,Guard check returns 'ERROR: input dataset is empty',PASS,Script includes explicit empty-data guard; tested with an empty dataframe.
+T03,Constraint violation: invalid date / missing unit price,Reject affected rows from KPI calculations and count them in quarantine,10 invalid dates + 8 missing prices; 1 overlapping row; 17 unique rows quarantined,PASS,Computed after duplicate removal; 483 retained + 17 quarantined = 500 unique rows.
